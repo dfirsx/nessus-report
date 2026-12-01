@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Masuk — Nessus Report v7</title>
+<style>
+:root{
+  --ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--brand:#2563eb;--brand2:#7c3aed;
+  --danger:#dc2626;--ok:#16a34a;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
+  font:14px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);
+  background:
+    radial-gradient(900px 500px at 12% 10%,rgba(37,99,235,.35),transparent 60%),
+    radial-gradient(700px 500px at 88% 90%,rgba(124,58,237,.28),transparent 60%),
+    linear-gradient(150deg,#0b1220,#152554 55%,#0b1220);
+  padding:24px;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;opacity:.25;
+  background-image:radial-gradient(rgba(255,255,255,.14) 1px,transparent 1px);
+  background-size:22px 22px;
+}
+.card{
+  position:relative;width:100%;max-width:410px;background:rgba(255,255,255,.96);
+  border:1px solid rgba(255,255,255,.6);border-radius:18px;padding:34px 32px 26px;
+  box-shadow:0 30px 80px rgba(2,6,23,.45),0 2px 8px rgba(2,6,23,.12);
+  backdrop-filter:blur(10px);
+}
+.card::before{
+  content:"";position:absolute;left:0;right:0;top:0;height:4px;border-radius:18px 18px 0 0;
+  background:linear-gradient(90deg,var(--brand),var(--brand2));
+}
+.brand{text-align:center;margin-bottom:22px}
+.mark{
+  width:56px;height:56px;margin:0 auto 14px;border-radius:16px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;font-size:28px;
+  box-shadow:0 10px 24px rgba(37,99,235,.35);
+}
+h1{font-size:21px;margin:0 0 5px;letter-spacing:-.3px}
+.sub{color:var(--muted);font-size:12.5px;margin:0}
+.field{position:relative;margin-top:16px}
+.field label{display:block;font-size:11.5px;font-weight:700;color:#475569;margin:0 0 7px;text-transform:uppercase;letter-spacing:.4px}
+.input-wrap{position:relative}
+.input-wrap svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:#94a3b8}
+input{
+  width:100%;padding:11px 44px 11px 40px;border:1px solid var(--line);border-radius:10px;
+  font:inherit;color:var(--ink);background:#f8fafc;transition:.18s;
+}
+input:focus{outline:none;background:#fff;border-color:var(--brand);box-shadow:0 0 0 4px rgba(37,99,235,.13)}
+.toggle{
+  position:absolute;right:8px;top:50%;transform:translateY(-50%);width:30px;height:30px;
+  border:0;border-radius:8px;background:transparent;color:#64748b;cursor:pointer;display:grid;place-items:center;
+}
+.toggle:hover{background:#e2e8f0;color:var(--ink)}
+.toggle svg{position:static;transform:none;width:17px;height:17px}
+button.submit{
+  width:100%;margin-top:22px;padding:12px;border:0;border-radius:10px;color:#fff;font:inherit;font-weight:700;
+  background:linear-gradient(90deg,var(--brand),#4f46e5);cursor:pointer;transition:.18s;
+  box-shadow:0 8px 18px rgba(37,99,235,.28);
+}
+button.submit:hover{filter:brightness(1.07);transform:translateY(-1px)}
+button.submit:active{transform:translateY(0)}
+button.submit:disabled{opacity:.7;cursor:progress;transform:none}
+.err{
+  margin-top:14px;padding:10px 12px;border-radius:9px;background:#fef2f2;border:1px solid #fecaca;
+  color:#b91c1c;font-size:12.5px;display:flex;gap:8px;align-items:flex-start;
+}
+.err svg{flex:0 0 16px;width:16px;height:16px;margin-top:1px}
+.hide{display:none}
+.foot{
+  margin-top:20px;padding-top:16px;border-top:1px solid var(--line);
+  text-align:center;color:var(--muted);font-size:11.5px;
+}
+.foot b{color:#334155;font-weight:700}
+.spin{
+  width:14px;height:14px;border:2px solid rgba(255,255,255,.45);border-top-color:#fff;
+  border-radius:50%;display:inline-block;vertical-align:-2px;margin-right:8px;animation:sp .7s linear infinite;
+}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media (max-width:420px){.card{padding:28px 22px 22px}}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="brand">
+    <div class="mark">◈</div>
+    <h1>Nessus Report</h1>
+    <p class="sub">Portal Analisis &amp; Pelaporan Vulnerability</p>
+  </div>
+
+  <form id="f" novalidate>
+    <div class="field">
+      <label for="username">Username</label>
+      <div class="input-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+        <input id="username" name="username" autocomplete="username" autofocus placeholder="Nama pengguna" required>
+      </div>
+    </div>
+    <div class="field">
+      <label for="password">Password</label>
+      <div class="input-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Kata sandi" required>
+        <button class="toggle" id="togglePw" type="button" aria-label="Tampilkan password" title="Tampilkan password">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </div>
+    </div>
+    <button class="submit" id="btn" type="submit">Masuk</button>
+  </form>
+
+  <div id="err" class="err hide" role="alert">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>
+    <span id="errText"></span>
+  </div>
+
+  <div class="foot"><b>Operator</b>: buat report · <b>Admin</b>: buat report + atur aturan</div>
+</div>
+<script>
+const form = document.getElementById('f');
+const err  = document.getElementById('err');
+const errText = document.getElementById('errText');
+const btn  = document.getElementById('btn');
+const pw   = document.getElementById('password');
+const toggle = document.getElementById('togglePw');
+
+toggle.addEventListener('click', () => {
+  const show = pw.type === 'password';
+  pw.type = show ? 'text' : 'password';
+  toggle.setAttribute('aria-label', show ? 'Sembunyikan password' : 'Tampilkan password');
+  toggle.setAttribute('title', show ? 'Sembunyikan password' : 'Tampilkan password');
+  toggle.style.color = show ? '#2563eb' : '';
+  pw.focus();
+});
+
+form.addEventListener('submit', async (ev) => {
+  ev.preventDefault();
+  err.classList.add('hide');
+  errText.textContent = '';
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spin"></span>Memproses…';
+  try {
+    const r = await fetch('/api/login', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({
+        username: document.getElementById('username').value,
+        password: pw.value
+      })
+    });
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.detail || 'Login gagal.');
+    location.href = '/';
+  } catch (e) {
+    errText.textContent = e.message || 'Login gagal.';
+    err.classList.remove('hide');
+    btn.disabled = false;
+    btn.textContent = 'Masuk';
+  }
+});
+</script>
+</body>
+</html>

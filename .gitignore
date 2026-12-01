@@ -1,0 +1,15 @@
+# Rahasia & konfigurasi lokal
+.env
+
+# Runtime data
+data/reports.db
+data/reports.db-*
+logs/
+
+# Python
+venv/
+__pycache__/
+*.py[cod]
+
+# Backup files
+*.bak-*

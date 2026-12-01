@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nessus Report v7 — Workflow</title>
+<link rel="stylesheet" href="/style.css?v=8">
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand"><span class="logo">◈</span><div><b>Nessus Report</b><small>v7 · workflow</small></div></div>
+    <nav class="topnav" id="mainNav">
+      <button class="nav-item active" data-step="source"><span class="num">1</span><span class="ni">▦</span><span>Sumber &amp; Temuan</span></button>
+      <button class="nav-item" data-step="summary"><span class="num">2</span><span class="ni">▤</span><span>Ringkasan</span></button>
+      <button class="nav-item" data-step="reports"><span class="num">3</span><span class="ni">◷</span><span>Riwayat</span></button>
+      <button class="nav-item" data-step="admin"><span class="ni">⚙</span><span>Pengaturan</span></button>
+    </nav>
+    <div class="top-actions"><span id="whoami">Memuat…</span><button class="btn sm" id="logoutBtn">Keluar</button></div>
+  </header>
+
+  <main class="main">
+    <!-- LANGKAH 1 -->
+    <section class="step" id="step-source">
+      <header class="page-head">
+        <div><div class="eyebrow">LANGKAH 1 DARI 3</div><h1>Pilih Sumber &amp; Temuan</h1>
+          <p>Beri nama laporan, lalu tentukan scan atau file yang akan diproses.</p></div>
+        <div class="step-pills"><span class="pill active">1</span><span class="pill">2</span><span class="pill">3</span></div>
+      </header>
+
+      <div class="card name-card">
+        <label class="field"><span>Nama report</span>
+          <input class="input lg" id="reportName" placeholder="Contoh: VAPT BRIDS Q1 2026"></label>
+      </div>
+
+      <div class="action-bar">
+        <div class="selection"><span class="badge" id="selCount">0 dipilih</span><div id="selChips" class="chips"><span class="muted small">Belum ada yang dipilih.</span></div></div>
+        <button class="btn primary lg" id="btnSummary">Buat Ringkasan →</button>
+      </div>
+
+      <div class="seg" id="sourceSeg">
+        <button class="seg-btn active" data-source="live">Scan Live</button>
+        <button class="seg-btn" data-source="upload">Upload .nessus</button>
+      </div>
+
+      <div id="source-live">
+        <div class="card">
+          <div class="card-head"><h2>Koneksi Nessus</h2><span class="muted small" id="liveInfo"></span></div>
+          <div class="toolbar">
+            <label class="field inline"><span>Server</span><select class="input" id="liveServer"></select></label>
+            <button class="btn primary" id="liveLoad">Muat scan</button>
+            <button class="btn" id="liveDiagnose">Diagnosa</button>
+          </div>
+          <div id="liveScans" class="list"><div class="empty">Pilih server, lalu klik <b>Muat scan</b>.</div></div>
+        </div>
+      </div>
+
+      <div id="source-upload" class="hide">
+        <div class="card">
+          <div class="card-head"><h2>File .nessus</h2><button class="btn sm" id="upRefresh">Muat ulang</button></div>
+          <div class="drop" id="drop"><b>Tarik file .nessus ke sini</b><span class="small muted">atau klik untuk memilih</span></div>
+          <input type="file" id="file" accept=".nessus,.xml" hidden>
+          <div id="upList" class="list"><div class="empty">Memuat…</div></div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- LANGKAH 2 -->
+    <section class="step hide" id="step-summary">
+      <header class="page-head">
+        <div><div class="eyebrow">LANGKAH 2 DARI 3</div><h1>Ringkasan &amp; Edit Temuan</h1>
+          <p>Periksa hasil, centang temuan yang dipertahankan, lalu cetak laporan.</p></div>
+        <div class="step-pills"><span class="pill done">✓</span><span class="pill active">2</span><span class="pill">3</span></div>
+      </header>
+      <div class="toolbar">
+        <button class="btn" id="btnBackSource">← Ubah pilihan</button>
+        <button class="btn primary" id="btnHtml">Laporan HTML</button>
+        <button class="btn" id="btnDocx">Laporan DOCX</button>
+        <button class="btn" id="btnSave">Simpan Report</button>
+      </div>
+      <div id="summaryResult" class="result-card"></div>
+    </section>
+
+    <!-- LANGKAH 3 -->
+    <section class="step hide" id="step-reports">
+      <header class="page-head">
+        <div><div class="eyebrow">LANGKAH 3 DARI 3</div><h1>Riwayat Report</h1>
+          <p>Report tersimpan bisa dibuka ulang, diregenerasi, atau dihapus.</p></div>
+        <div class="step-pills"><span class="pill done">✓</span><span class="pill done">✓</span><span class="pill active">3</span></div>
+      </header>
+      <div class="card">
+        <div class="card-head"><h2>Report tersimpan</h2><button class="btn sm" id="reportRefresh">Muat ulang</button></div>
+        <div id="reportList" class="list"><div class="empty">Memuat…</div></div>
+      </div>
+      <div id="reportResult" class="result-card hide"></div>
+    </section>
+
+    <!-- PENGATURAN -->
+    <section class="step hide" id="step-admin">
+      <header class="page-head"><div><div class="eyebrow">PENGATURAN · ADMIN</div><h1 id="adminTitle">Klasifikasi Temuan</h1>
+        <p>Atur bagaimana temuan dibagi ke Infrastruktur dan Web Application.</p></div></header>
+      <div class="subnav" id="adminSubnav">
+        <button class="subtab" data-sub="connections">Koneksi</button>
+        <button class="subtab active" data-sub="categories">Klasifikasi</button>
+        <button class="subtab" data-sub="findings">Temuan</button>
+        <button class="subtab" data-sub="rules">Aturan Plugin</button>
+        <button class="subtab" data-sub="users">Pengguna</button>
+        <button class="subtab" data-sub="overview">Backup</button>
+      </div>
+
+      <div class="subview hide" id="sub-connections">
+        <div class="card">
+          <div class="card-head"><h2>Tambah koneksi Nessus</h2><span class="muted small">Kredensial dienkripsi di server · admin only</span></div>
+          <form id="connForm" class="form-grid">
+            <label>Nama<input class="input" id="cName" placeholder="Nessus Lab"></label>
+            <label>Alamat server<input class="input" id="cUrl" placeholder="https://10.0.0.5:8834" required></label>
+            <label>Username<input class="input" id="cUser" required></label>
+            <label>Password<input class="input" id="cPass" type="password" required></label>
+            <div class="form-actions"><button class="btn primary" type="submit">Hubungkan</button></div>
+          </form>
+        </div>
+        <div class="card">
+          <div class="card-head"><h2>Koneksi tersimpan</h2><button class="btn sm" id="connRefresh">Muat ulang</button></div>
+          <div id="connList" class="list"><div class="empty">Memuat…</div></div>
+        </div>
+      </div>
+
+      <div class="subview" id="sub-overview">
+        <div class="card">
+          <div class="card-head"><h2>Status rulebook</h2><span class="muted small" id="adminStats">Memuat…</span></div>
+          <div class="toolbar">
+            <button class="btn sm" id="admImport">Import XLSX → SQLite</button>
+            <button class="btn sm" id="admDownload">Download DB (.db)</button>
+          </div>
+          <div class="muted small">SQLite adalah sumber kebenaran. <b>Import XLSX akan menimpa aturan yang sudah diedit.</b></div>
+        </div>
+      </div>
+
+      <div class="subview hide" id="sub-findings">
+        <div class="card">
+          <div class="card-head"><h2>Temuan rulebook</h2>
+            <div class="head-actions"><input class="input" id="admFindQ" placeholder="Cari nama / ID…" style="min-width:210px"><button class="btn sm primary" id="admFindAdd">+ Temuan</button></div></div>
+          <div id="admFindForm" class="edit-form hide">
+            <div class="form-grid">
+              <label>Nama (EN) *<input class="input" id="f_finding_name_en"></label>
+              <label>Nama (ID)<input class="input" id="f_finding_name_id"></label>
+              <label>Severity<input class="input" id="f_severity"></label>
+              <label>CVSS v4<input class="input" id="f_cvss_v4_score" type="number" step="0.1"></label>
+              <label>CVSS vector<input class="input" id="f_cvss_v4_vector"></label>
+              <label>OWASP<input class="input" id="f_owasp_category"></label>
+              <label class="wide">Deskripsi (ID)<textarea class="input" id="f_description_id" rows="3"></textarea></label>
+              <label class="wide">Dampak (ID)<textarea class="input" id="f_impact_id" rows="3"></textarea></label>
+              <label class="wide">Rekomendasi (ID)<textarea class="input" id="f_recommendation_id" rows="3"></textarea></label>
+              <label class="wide">Referensi<textarea class="input" id="f_references" rows="2"></textarea></label>
+            </div>
+            <div class="form-actions"><button class="btn sm primary" id="admFindSave">Simpan</button><button class="btn sm" id="admFindCancel">Batal</button></div>
+          </div>
+          <div id="admFindList" class="list"><div class="empty">Memuat…</div></div>
+        </div>
+      </div>
+
+      <div class="subview hide" id="sub-rules">
+        <div class="card">
+          <div class="card-head"><h2>Aturan plugin</h2>
+            <div class="head-actions"><input class="input" id="admRuleQ" placeholder="Cari plugin…" style="min-width:210px"><button class="btn sm primary" id="admRuleAdd">+ Aturan</button></div></div>
+          <div id="admRuleForm" class="edit-form hide">
+            <div class="form-grid">
+              <label class="wide">Nama plugin *<input class="input" id="r_plugin_name" list="admPluginOptions"></label>
+              <datalist id="admPluginOptions"></datalist>
+              <label class="wide">Temuan rulebook *<input class="input" id="r_finding_name_en" list="admFindingOptions"></label>
+              <datalist id="admFindingOptions"></datalist>
+              <label class="wide">Software<input class="input" id="r_software_name"></label>
+            </div>
+            <div class="form-actions"><button class="btn sm primary" id="admRuleSave">Simpan</button><button class="btn sm" id="admRuleCancel">Batal</button></div>
+          </div>
+          <div id="admRuleList" class="list"><div class="empty">Memuat…</div></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h2>Temuan belum terpakai</h2><span class="muted small">Klik Pilih untuk mengisi form Aturan Plugin</span></div>
+          <div id="admRuleUnused" class="list"><div class="empty">Memuat…</div></div>
+        </div>
+      </div>
+
+      <div class="subview hide" id="sub-users">
+        <div class="card">
+          <div class="card-head"><h2>Pengguna</h2><button class="btn sm primary" id="admUserAdd">+ Pengguna</button></div>
+          <div id="admUserForm" class="edit-form hide">
+            <div class="form-grid">
+              <label>Username *<input class="input" id="u_username"></label>
+              <label>Password *<input class="input" id="u_password" type="password"></label>
+              <label>Role<select class="input" id="u_role"><option value="operator">operator</option><option value="admin">admin</option></select></label>
+            </div>
+            <div class="form-actions"><button class="btn sm primary" id="admUserSave">Simpan</button><button class="btn sm" id="admUserCancel">Batal</button></div>
+          </div>
+          <div id="admUserList" class="list"><div class="empty">Memuat…</div></div>
+        </div>
+      </div>
+
+      <div class="subview hide" id="sub-categories">
+        <div class="inner-tabs" id="catInnerTabs">
+          <button class="inner-tab active" data-cat-tab="categories">Aturan &amp; Override</button>
+          <button class="inner-tab" data-cat-tab="plugin-categories">Plugin ID</button>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h2>Aturan klasifikasi</h2><button class="btn sm primary" id="catRuleAdd">+ Aturan</button>
+            <span class="muted small" id="catStats"></span></div>
+          <div id="catRuleForm" class="edit-form hide">
+            <div class="form-grid">
+              <label class="wide">Pattern *<input class="input" id="k_pattern"></label>
+              <label>Jenis<select class="input" id="k_match_type"><option value="contains">contains</option><option value="exact">exact</option><option value="family">plugin family</option></select></label>
+              <label>Kategori<select class="input" id="k_category"><option value="infra">infra</option><option value="web">web</option></select></label>
+              <label>Prioritas<input class="input" id="k_priority" type="number" value="50"></label>
+              <label>Catatan<input class="input" id="k_note"></label>
+            </div>
+            <div class="form-actions"><button class="btn sm primary" id="catRuleSave">Simpan</button><button class="btn sm" id="catRuleCancel">Batal</button></div>
+          </div>
+          <div id="catRuleList" class="list"><div class="empty">Memuat…</div></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h2>Override per temuan</h2><button class="btn sm primary" id="catOvAdd">+ Override</button></div>
+          <div id="catOvForm" class="edit-form hide">
+            <div class="form-grid">
+              <label class="wide">Nama plugin *<input class="input" id="o_key"></label>
+              <label>Kategori<select class="input" id="o_category"><option value="infra">infra</option><option value="web">web</option></select></label>
+              <label>Catatan<input class="input" id="o_note"></label>
+            </div>
+            <div class="form-actions"><button class="btn sm primary" id="catOvSave">Simpan</button><button class="btn sm" id="catOvCancel">Batal</button></div>
+          </div>
+          <div id="catOvList" class="list"><div class="empty">Memuat…</div></div>
+        </div>
+      </div>
+
+      <div class="subview hide" id="sub-plugin-categories">
+        <div class="card">
+          <div class="card-head"><h2>Klasifikasi berdasarkan Plugin ID</h2>
+            <span class="muted small">Prioritas tertinggi — mengalahkan aturan nama/family</span></div>
+          <form id="pluginCatForm" class="form-grid">
+            <label>Plugin ID *<input class="input" id="pcId" placeholder="Contoh: 197827" required></label>
+            <label>Kategori<select class="input" id="pcCategory"><option value="infra">infra</option><option value="web">web</option></select></label>
+            <label class="wide">Catatan<input class="input" id="pcNote" placeholder="Opsional"></label>
+            <div class="form-actions"><button class="btn primary" type="submit">Simpan klasifikasi</button></div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h2>Ambil dari report tersimpan</h2>
+            <span class="muted small">Pilih report, lalu klik Load</span></div>
+          <div id="pcReportList" class="list"><div class="empty">Memuat…</div></div>
+          <div class="form-actions"><button class="btn primary" id="pcLoadReport">Load Plugin ID</button></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h2>Klasifikasi massal by kata kunci</h2>
+            <span class="muted small">Cocok untuk Apache / PHP / OpenSSL — tanpa input satu per satu</span></div>
+          <form id="pcKeywordForm" class="form-grid">
+            <label class="wide">Kata kunci (pisah koma) *<input class="input" id="pcKeywords" placeholder="apache, php, openssl" required></label>
+            <label>Kategori<select class="input" id="pcKeywordCategory"><option value="infra">infra</option><option value="web">web</option></select></label>
+            <label class="wide" style="display:flex;flex-direction:row;align-items:center;gap:8px">
+              <input type="checkbox" id="pcKeywordRule" checked style="width:auto">
+              <span class="muted small">Juga buat aturan otomatis untuk report baru</span></label>
+            <div class="form-actions"><button class="btn primary" type="submit">Terapkan ke semua Plugin ID yang cocok</button></div>
+          </form>
+          <div id="pcKeywordResult" class="muted small"></div>
+        </div>
+
+        <div class="card hide" id="pcBulkCard">
+          <div class="card-head"><h2>Plugin ID dari report</h2><span class="muted small" id="pcBulkInfo"></span></div>
+          <div class="toolbar">
+            <input class="input" id="pcBulkSearch" placeholder="Cari Plugin ID atau nama plugin..." style="min-width:260px">
+            <button class="btn sm" id="pcCheckAll" type="button">Pilih semua</button>
+            <button class="btn sm" id="pcUncheckAll" type="button">Hapus pilihan</button>
+            <label class="inline">Kategori tujuan
+              <select class="input" id="pcBulkCategory"><option value="infra">infra</option><option value="web">web</option></select></label>
+            <button class="btn primary sm" id="pcBulkApply" type="button">Pindahkan yang dipilih</button>
+          </div>
+          <div id="pcBulkList" class="list"><div class="empty">Pilih report terlebih dahulu.</div></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h2>Daftar Plugin ID</h2><button class="btn sm" id="pcRefresh">Muat ulang</button></div>
+          <div id="pcList" class="list"><div class="empty">Memuat…</div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+<div id="toast" class="toast"></div>
+<script src="/app.js?v=21"></script>
+</body>
+</html>

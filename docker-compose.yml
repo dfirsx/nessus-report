@@ -1,0 +1,13 @@
+services:
+  nessus-report:
+    build: .
+    image: nessus-report:local
+    container_name: nessus-report
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "1340:1340"
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
